@@ -63,10 +63,9 @@ if uploaded_file is not None:
 
             pdf_document.close()
 
-    # Display extracted text
-    st.write("RAW EXTRACTED TEXT:", extracted_text)
+    # Display extracted text only once
     st.subheader("Extracted Invoice Text")
-    st.write(extracted_text)
+    st.text(extracted_text)
 
     # Extract invoice number
     invoice_number = re.search(
@@ -75,22 +74,12 @@ if uploaded_file is not None:
         re.IGNORECASE
     )
 
-    if invoice_number:
-        st.write("Invoice Number:", invoice_number.group(1))
-    else:
-        st.warning("Invoice number not found.")
-
     # Extract vendor name
     vendor = re.search(
-        r"Vendor\s*Name\s*:\s*([A-Za-z ]+)",
+        r"Vendor\s*Name\s*:\s*(.*?)(?=\s+Invoice\s*(?:Number|Nlimber|No\.?)|[\n\r]|$)",
         extracted_text,
         re.IGNORECASE
     )
-
-    if vendor:
-        st.write("Vendor Name:", vendor.group(1).strip())
-    else:
-        st.warning("Vendor name not found.")
 
     # Extract invoice date
     invoice_date = re.search(
@@ -99,11 +88,6 @@ if uploaded_file is not None:
         re.IGNORECASE
     )
 
-    if invoice_date:
-        st.write("Invoice Date:", invoice_date.group(1))
-    else:
-        st.warning("Invoice date not found.")
-
     # Extract due date
     due_date = re.search(
         r"Due\s*Date\s*:\s*(\d{2}-\d{2}-\d{4})",
@@ -111,22 +95,12 @@ if uploaded_file is not None:
         re.IGNORECASE
     )
 
-    if due_date:
-        st.write("Due Date:", due_date.group(1))
-    else:
-        st.warning("Due date not found.")
-
     # Extract line item
     item = re.search(
-        r"Item\s*:\s*([A-Za-z ]+)",
+        r"Item\s*:\s*(.*?)(?=\s+Amount\s*:|[\n\r]|$)",
         extracted_text,
         re.IGNORECASE
     )
-
-    if item:
-        st.write("Item:", item.group(1).strip())
-    else:
-        st.warning("Item not found.")
 
     # Extract amount
     amount = re.search(
@@ -135,11 +109,6 @@ if uploaded_file is not None:
         re.IGNORECASE
     )
 
-    if amount:
-        st.write("Amount:", amount.group(1))
-    else:
-        st.warning("Amount not found.")
-
     # Extract tax
     tax = re.search(
         r"Tax\s*:\s*(\d+)",
@@ -147,17 +116,50 @@ if uploaded_file is not None:
         re.IGNORECASE
     )
 
-    if tax:
-        st.write("Tax:", tax.group(1))
-    else:
-        st.warning("Tax not found.")
-
     # Extract total
     total = re.search(
         r"Total\s*:\s*(\d+)",
         extracted_text,
         re.IGNORECASE
     )
+
+    # Display extracted invoice details
+    st.subheader("Invoice Details")
+
+    if invoice_number:
+        st.write("Invoice Number:", invoice_number.group(1))
+    else:
+        st.warning("Invoice number not found.")
+
+    if vendor:
+        st.write("Vendor Name:", vendor.group(1).strip())
+    else:
+        st.warning("Vendor name not found.")
+
+    if invoice_date:
+        st.write("Invoice Date:", invoice_date.group(1))
+    else:
+        st.warning("Invoice date not found.")
+
+    if due_date:
+        st.write("Due Date:", due_date.group(1))
+    else:
+        st.warning("Due date not found.")
+
+    if item:
+        st.write("Item:", item.group(1).strip())
+    else:
+        st.warning("Item not found.")
+
+    if amount:
+        st.write("Amount:", amount.group(1))
+    else:
+        st.warning("Amount not found.")
+
+    if tax:
+        st.write("Tax:", tax.group(1))
+    else:
+        st.warning("Tax not found.")
 
     if total:
         st.write("Total Amount:", total.group(1))
