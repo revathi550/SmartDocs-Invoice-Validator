@@ -23,12 +23,19 @@ Users can upload PDF or image invoices. The application extracts invoice details
 - Pillow
 
 ## How to Run
-1. Install the required Python packages.
-2. Install Tesseract OCR.
+
+1. Install Python on your computer.
+2. Install Tesseract OCR separately.
 3. Open the project folder in the terminal.
-4. Run this command:
+4. Install the required Python packages:
+
+   `pip install -r requirements.txt`
+
+5. Run the application:
 
    `streamlit run app.py`
+
+**Note:** Tesseract OCR must be installed separately for image and scanned PDF text extraction. Update the Tesseract executable path in `app.py` according to your computer.
 
 ## Testing
 I tested the application with different invoices, including valid invoices, duplicate invoices, incorrect totals, scanned PDFs and invoices with missing details.
